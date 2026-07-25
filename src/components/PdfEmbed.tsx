@@ -5,12 +5,12 @@ type Props = {
 
 export default function PdfEmbed({ src, title }: Props) {
   return (
-    <div className="mt-5 rounded-2xl border border-white/10 bg-black/40 overflow-hidden">
-      {/* IMPORTANT: give it a real height */}
+    <div className="overflow-hidden rounded-2xl border border-white/8 bg-black/40">
       <iframe
         title={title}
         src={src}
-        className="w-full h-[85vh] block"
+        loading="lazy"
+        className="block h-[78vh] min-h-[620px] w-full"
         style={{ border: 0 }}
       />
     </div>

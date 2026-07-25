@@ -1,188 +1,213 @@
 import { Link, useParams } from "react-router-dom";
-import { projects } from "../data/projects";
-
-import ThreeModel from "../components/ThreeModel";
-import QuantumViewer from "../components/QuantumViewer";
-import PdfEmbed from "../components/PdfEmbed";
 import ImageGallery from "../components/ImageGallery";
+import { InteractiveShowcase } from "../components/InteractiveShowcase";
+import PdfEmbed from "../components/PdfEmbed";
+import { ProjectVisual } from "../components/ProjectVisual";
+import { WaferEngineeringDashboard } from "../components/WaferEngineeringDashboard";
+import { projectPresentation } from "../data/projectPresentation";
+import { projects } from "../data/projects";
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const p = projects.find((x) => x.id === id);
+  const projectIndex = projects.findIndex((project) => project.id === id);
+  const project = projects[projectIndex];
 
-  if (!p) {
+  if (!project) {
     return (
-      <div className="max-w-6xl mx-auto px-5 py-10">
-        <div className="text-zinc-300">Project not found.</div>
-        <Link to="/projects" className="text-teal-300">
-          Back to Projects →
+      <div className="page-shell py-20">
+        <div className="eyebrow">404 / Project not found</div>
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-white">That case study is not here.</h1>
+        <Link to="/projects" className="button-secondary mt-8">
+          ← Back to projects
         </Link>
       </div>
     );
   }
 
-  const hasModel = Boolean(p.modelGlb);
-  const hasQuantum = Boolean(p.quantum);
-  const hasInteractive = hasQuantum || hasModel;
-  const hasImages = Boolean(p.images && p.images.length > 0);
-  const hasVideo = Boolean(p.video);
-
-  const GalleryCard = hasImages ? <ImageGallery images={p.images!} /> : null;
-
-  const VideoCard = hasVideo ? (
-    <div className="rounded-2xl border border-white/5 bg-white/5 shadow-glow p-4">
-      <div className="font-display text-lg tracking-tight">Video</div>
-      <div className="mt-3 rounded-2xl overflow-hidden border border-white/5 bg-black/20">
-        {p.video!.type === "file" ? (
-          <video controls className="w-full h-auto bg-black">
-            <source src={p.video!.src} />
-          </video>
-        ) : (
-          <iframe
-            className="w-full aspect-video"
-            src={p.video!.src}
-            title="Project video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-      </div>
-    </div>
-  ) : null;
-
-  const HighlightsCard = (
-    <div className="rounded-2xl border border-white/5 bg-white/5 shadow-glow p-5 h-full">
-      <div className="font-display text-lg tracking-tight">Highlights</div>
-      <ul className="mt-3 space-y-2 text-zinc-300 list-disc pl-5">
-        {p.highlights.map((h) => (
-          <li key={h}>{h}</li>
-        ))}
-      </ul>
-    </div>
-  );
-
-
-
-  const InteractiveHero = hasInteractive ? (
-    <div className="mt-8 rounded-2xl border border-white/5 bg-white/5 shadow-glow p-4">
-      <div className="font-display text-lg tracking-tight">
-        {hasQuantum ? "Interactive Simulation" : "3D Model"}
-      </div>
-
-      <div className="mt-3 overflow-hidden rounded-2xl border border-white/5 bg-black/30">
-        {hasQuantum ? (
-          <QuantumViewer
-            framesPath={p.quantum!.framesPath}
-            frameCount={p.quantum!.frameCount}
-            height={p.quantum!.height ?? 800}
-          />
-        ) : hasModel ? (
-          <ThreeModel url={p.modelGlb!} />
-        ) : null}
-      </div>
-    </div>
-  ) : null;
-
-
-
-  // --- Smart two-column fill logic ---
-  // If there's an interactive hero, below it:
-  // - Left: Video if exists else Gallery
-  // - Right: Gallery (if left is video) + Highlights
-  //
-  // If there's NO interactive hero:
-  // - Left: Gallery if exists else Video
-  // - Right: Highlights + (Video if left was gallery and video exists) OR (Gallery if left was video and images exist)
-  const leftPrimary = (() => {
-    if (hasInteractive) return hasVideo ? "video" : "gallery";
-    return hasImages ? "gallery" : "video";
-  })();
-
-  const LeftColumn = (
-    <div className="space-y-5">
-      {leftPrimary === "gallery" ? GalleryCard : VideoCard}
-    </div>
-  );
-
-  const RightColumn = (
-    <div className="space-y-5 h-full flex flex-col">
-      {/* If left is video and gallery exists, put gallery on right above highlights */}
-      {leftPrimary === "video" && hasImages ? <div>{GalleryCard}</div> : null}
-
-      {/* If left is gallery and video exists (and no interactive), put video on right above highlights */}
-      {!hasInteractive && leftPrimary === "gallery" && hasVideo ? (
-        <div>{VideoCard}</div>
-      ) : null}
-
-      <div className="flex-1">{HighlightsCard}</div>
-    </div>
-  );
+  const presentation = projectPresentation[project.id];
+  const hasImages = Boolean(project.images?.length);
+  const hasVideo = Boolean(project.video);
+  const hasInteractive = Boolean(project.modelGlb || project.quantum);
+  const nextProject = projects[(projectIndex + 1) % projects.length];
 
   return (
-    <div className="max-w-6xl mx-auto px-5 py-10">
-      {/* Header (button pinned top-right on desktop) */}
-  <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4 items-start">
-    <div>
-      <div className="text-teal-300/90 text-xs tracking-[0.25em] uppercase font-semibold">
-        {p.year} • {p.category}
-      </div>
+    <div className="pb-20 sm:pb-28">
+      <header className="page-shell pb-10 pt-10 sm:pb-14 sm:pt-14">
+        <div className="mb-9 flex items-center justify-between gap-4">
+          <Link to="/projects" className="text-sm text-zinc-500 transition hover:text-white">
+            ← All projects
+          </Link>
+          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-700">
+            Case study {String(projectIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+          </div>
+        </div>
 
-      <h1 className="mt-2 font-display text-3xl md:text-4xl tracking-tight">
-        {p.title}
-      </h1>
-
-      <p className="mt-3 text-zinc-300 max-w-3xl">{p.tagline}</p>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {p.tags.map((t) => (
-          <span
-            key={t}
-            className="text-xs px-2 py-1 rounded-full border border-white/10 bg-white/5 text-zinc-300"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <div className="lg:justify-self-end lg:sticky lg:top-6">
-      <Link
-        to="/projects"
-        className="inline-flex px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm"
-      >
-        ← All Projects
-      </Link>
-    </div>
-  </div>
-
-
-      {/* HERO interactive if exists (prevents empty left space) */}
-      {InteractiveHero}
-
-      {/* Always render a 2-column section for the remaining content */}
-      <div className={`${hasInteractive ? "mt-5" : "mt-8"} grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch`}>
-        {LeftColumn}
-        {RightColumn}
-      </div>
-
-      {/* FULL-WIDTH PDF */}
-      {p.pdf ? (
-        <div className="mt-8 rounded-2xl border border-white/5 bg-white/5 shadow-glow p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="font-display text-lg tracking-tight">Project PDF</div>
-            <a
-              href={p.pdf}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10"
-            >
-              Open in new tab →
-            </a>
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,.6fr)] lg:gap-14">
+          <div>
+            <div className="eyebrow">
+              {project.year} • {project.category}
+            </div>
+            <h1 className="mt-5 max-w-5xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+              {project.title}
+            </h1>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-400 sm:text-lg">{project.tagline}</p>
           </div>
 
-          <PdfEmbed src={p.pdf} title={`${p.title} PDF`} />
+          <div className="lg:pb-1">
+            <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600">Technical domains</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span key={tag} className="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-400">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-      ) : null}
+
+        {project.disclosure ? (
+          <div className="mt-8 flex max-w-4xl gap-3 rounded-2xl border border-amber-200/15 bg-amber-200/[0.045] px-4 py-3.5 text-sm leading-6 text-amber-50/70">
+            <span aria-hidden="true" className="mt-0.5 text-amber-200/60">◇</span>
+            <span>{project.disclosure}</span>
+          </div>
+        ) : null}
+      </header>
+
+      <main className="page-shell space-y-6">
+        <ProjectVisual projectId={project.id} className="min-h-[340px] rounded-[30px] border border-white/10 sm:min-h-[500px]" />
+
+        {presentation ? (
+          <section className="grid gap-px overflow-hidden rounded-[28px] border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-4">
+            {presentation.metrics.map((metric) => (
+              <div key={`${metric.value}-${metric.label}`} className="bg-[#0b0d0c] p-5 sm:p-6">
+                <div className="font-mono text-xl tracking-[-0.04em] text-white">{metric.value}</div>
+                <div className="mt-2 text-xs font-medium text-zinc-300">{metric.label}</div>
+                {metric.detail ? <div className="mt-2 text-[11px] leading-5 text-zinc-600">{metric.detail}</div> : null}
+              </div>
+            ))}
+          </section>
+        ) : null}
+
+        {project.id === "tsmc-wafer-thermal" ? <WaferEngineeringDashboard /> : null}
+
+        {presentation ? (
+          <section className="overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0e0d]">
+            <div className="grid lg:grid-cols-[.72fr_1.28fr]">
+              <div className="border-b border-white/8 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+                <div className="eyebrow">My ownership</div>
+                <p className="mt-4 text-base leading-8 text-zinc-300">{presentation.role}</p>
+                <div className="mt-7 border-t border-white/8 pt-5">
+                  <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-600">Evidence available</div>
+                  <p className="mt-2 text-xs leading-5 text-zinc-500">{presentation.evidenceLabel}</p>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <div className="eyebrow">Engineering process</div>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {presentation.phases.map((phase, index) => (
+                    <div key={phase.label} className="rounded-2xl border border-white/8 bg-white/[0.025] p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="text-sm font-medium text-white">{phase.label}</div>
+                        <div className="font-mono text-[9px] text-zinc-700">0{index + 1}</div>
+                      </div>
+                      <p className="mt-3 text-sm leading-6 text-zinc-500">{phase.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <section className="rounded-[28px] border border-white/10 bg-[#0b0e0d] p-6 sm:p-8">
+          <div className="grid gap-8 lg:grid-cols-[.38fr_.62fr]">
+            <div>
+              <div className="eyebrow">Engineering evidence</div>
+              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">
+                What the work demonstrates.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-zinc-500">
+                The original verified project highlights are preserved here in full.
+              </p>
+            </div>
+            <ol className="divide-y divide-white/8 border-y border-white/8">
+              {project.highlights.map((highlight, index) => (
+                <li key={highlight} className="grid grid-cols-[34px_1fr] gap-4 py-5">
+                  <div className="pt-1 font-mono text-[10px] text-zinc-700">{String(index + 1).padStart(2, "0")}</div>
+                  <p className="text-sm leading-7 text-zinc-300">{highlight}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {hasInteractive ? <InteractiveShowcase project={project} /> : null}
+
+        {hasImages || hasVideo ? (
+          <section className={`grid gap-6 ${hasImages && hasVideo ? "lg:grid-cols-2" : ""}`}>
+            {hasImages ? <ImageGallery images={project.images!} /> : null}
+            {hasVideo ? (
+              <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0e0d]">
+                <div className="border-b border-white/8 px-5 py-5 sm:px-7">
+                  <div className="eyebrow">Project video</div>
+                  <div className="mt-2 text-lg font-semibold tracking-[-0.03em] text-white">Build, test, and result</div>
+                </div>
+                <div className="bg-black/40">
+                  {project.video!.type === "file" ? (
+                    <video controls preload="metadata" className="aspect-video w-full bg-black">
+                      <source src={project.video!.src} />
+                    </video>
+                  ) : (
+                    <iframe
+                      className="aspect-video w-full"
+                      src={project.video!.src}
+                      title={`${project.title} video`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  )}
+                </div>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {project.pdf ? (
+          <section className="overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0e0d]">
+            <div className="flex flex-col gap-4 border-b border-white/8 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <div>
+                <div className="eyebrow">Complete documentation</div>
+                <div className="mt-2 text-lg font-semibold tracking-[-0.03em] text-white">Project PDF</div>
+              </div>
+              <a href={project.pdf} target="_blank" rel="noreferrer" className="button-secondary self-start">
+                Open PDF
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="p-3 sm:p-4">
+              <PdfEmbed src={project.pdf} title={`${project.title} PDF`} />
+            </div>
+          </section>
+        ) : null}
+      </main>
+
+      <footer className="page-shell mt-16 sm:mt-20">
+        <Link
+          to={`/projects/${nextProject.id}`}
+          className="group block overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.025] p-6 transition hover:border-white/20 hover:bg-white/[0.04] sm:p-8"
+        >
+          <div className="eyebrow">Next case study</div>
+          <div className="mt-4 flex items-end justify-between gap-5">
+            <div>
+              <div className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">{nextProject.title}</div>
+              <div className="mt-2 text-sm text-zinc-500">{nextProject.category}</div>
+            </div>
+            <div className="text-2xl text-zinc-600 transition group-hover:translate-x-1 group-hover:text-white">→</div>
+          </div>
+        </Link>
+      </footer>
     </div>
   );
 }

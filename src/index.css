@@ -2,16 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-html, body { height: 100%; }
-
-body {
-  @apply bg-zinc-950 text-zinc-100 font-sans;
-  background:
-    radial-gradient(900px 600px at 10% 10%, rgba(99,102,241,0.22), transparent 60%),
-    radial-gradient(900px 600px at 85% 15%, rgba(45,212,191,0.18), transparent 55%),
-    radial-gradient(900px 600px at 30% 90%, rgba(244,114,182,0.12), transparent 60%),
-    #09090b;
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page-bg: #070908;
 }
 
-::selection { background: rgba(99,102,241,0.35); }
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background: var(--page-bg);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% -10%, rgba(103, 232, 249, 0.055), transparent 30%),
+    radial-gradient(circle at 90% 18%, rgba(251, 191, 36, 0.04), transparent 26%),
+    var(--page-bg);
+  color: #f4f4f5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(103, 232, 249, 0.22);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070908;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid #070908;
+  border-radius: 999px;
+  background: #262b29;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f4744;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-9;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-cyan-200/70;
+  }
+
+  .section-heading {
+    @apply grid items-end gap-6 lg:grid-cols-[1fr_minmax(280px,440px)] lg:justify-between;
+  }
+
+  .section-title {
+    @apply mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.045em] text-white sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply max-w-lg text-sm leading-7 text-zinc-500 sm:text-base;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-medium text-zinc-200 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.065] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200;
+  }
+
+  .button-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm text-zinc-500 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(105deg, #cffafe 0%, #67e8f9 42%, #fde68a 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.engineering-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black 10%, rgba(0, 0, 0, 0.55) 72%, transparent);
+}
+
+.wafer-field {
+  background:
+    radial-gradient(circle at 68% 36%, rgba(254, 240, 138, 0.92) 0 5%, rgba(251, 146, 60, 0.86) 13%, transparent 30%),
+    radial-gradient(circle at 44% 42%, rgba(34, 211, 238, 0.78), rgba(14, 116, 144, 0.72) 28%, rgba(30, 64, 175, 0.78) 54%, rgba(12, 20, 29, 0.92) 78%);
+}
+
+.quantum-orbit {
+  border: 1px solid rgba(196, 181, 253, 0.26);
+  background:
+    radial-gradient(circle at 42% 52%, rgba(255, 255, 255, 0.95) 0 1.2%, rgba(196, 181, 253, 0.72) 2.5%, transparent 9%),
+    radial-gradient(ellipse at center, transparent 20%, rgba(167, 139, 250, 0.3) 21%, transparent 22%),
+    conic-gradient(from 10deg, transparent, rgba(139, 92, 246, 0.28), transparent 20%, rgba(34, 211, 238, 0.18), transparent 48%);
+  box-shadow:
+    0 0 65px rgba(139, 92, 246, 0.18),
+    inset 0 0 48px rgba(196, 181, 253, 0.08);
+  transform: translate(-50%, -50%) rotate(-14deg) perspective(500px) rotateX(58deg);
+}
+
+.field-legend {
+  background: linear-gradient(90deg, #1d4ed8, #06b6d4, #facc15, #f97316, #dc2626);
+}
+
+.dashboard-range {
+  height: 4px;
+  cursor: pointer;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(103, 232, 249, 0.55), rgba(255, 255, 255, 0.12));
+}
+
+.dashboard-range::-webkit-slider-thumb {
+  height: 16px;
+  width: 16px;
+  appearance: none;
+  border: 3px solid #07100f;
+  border-radius: 999px;
+  background: #cffafe;
+  box-shadow: 0 0 0 1px rgba(207, 250, 254, 0.35), 0 0 18px rgba(103, 232, 249, 0.35);
+}
+
+.dashboard-range::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border: 3px solid #07100f;
+  border-radius: 999px;
+  background: #cffafe;
+  box-shadow: 0 0 0 1px rgba(207, 250, 254, 0.35), 0 0 18px rgba(103, 232, 249, 0.35);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pointer-events-none.fixed.inset-0 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

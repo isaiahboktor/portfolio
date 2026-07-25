@@ -6,9 +6,10 @@ export type Project = {
   tagline: string;
   tags: string[];
   pdf?: string; // /pdfs/Whatever.pdf
-  images?: { src: string; alt: string }[];
+  images?: { src: string; alt: string; fit?: "cover" | "contain" }[];
   modelGlb?: string; // /models/model.glb
   video?: { type: "file" | "youtube"; src: string };
+  disclosure?: string;
   quantum?: {
   framesPath: string;   // e.g. "/quantum/tdse_default_f32.bin"
   frameCount: number;   // e.g. 600
@@ -19,6 +20,105 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "tsmc-wafer-thermal",
+    title: "PVD Wafer-Handling Thermal & Warpage Model",
+    year: "2026",
+    category: "Semiconductor Equipment / Multiphysics",
+    tagline:
+      "Python-based geometric and thermal model connecting wafer temperature history to expansion, warpage, robot-finger clearance, and equipment reliability.",
+    tags: ["Python", "Heat Transfer", "Thermal Expansion", "Root Cause Analysis", "EDX"],
+    disclosure:
+      "Public-safe project summary. Proprietary geometry, recipe values, tool identifiers, and production data are intentionally omitted.",
+    highlights: [
+      "Built a Python-based geometric and thermal model of PVD wafer-handling equipment by integrating tool geometry, wafer geometry, process conditions, measured temperatures, and material properties across 17 production tools.",
+      "Modeled wafer heating and cooling using conduction, convection, radiation, temperature-dependent properties, and thermal expansion to predict warpage around robot support points.",
+      "Validated predicted temperature behavior against measured equipment data, correlating the model to observed temperatures within approximately 1-2 °C.",
+      "Quantified how loading position changed wafer deformation and robot-finger clearance, then recommended a more robust placement strategy to reduce scraping and false wafer-absent alarms.",
+      "Paired the model with EDX debris sampling and equipment observations to distinguish thermally driven alignment risk from contamination-related scraping and guide corrective action."
+    ]
+  },
+  {
+    id: "heat-transfer-2d",
+    title: "Numerical Analysis of 2D Anisotropic Heat Conduction",
+    year: "2026",
+    category: "Heat Transfer / Numerical Methods",
+    tagline:
+      "Generalized MATLAB finite-volume solver for an internally heat-generating electronic device with anisotropic conduction, mixed boundary conditions, and grid-convergence verification.",
+    tags: ["MATLAB", "Finite Volume", "Anisotropic Conduction", "Grid Convergence", "Thermal Design"],
+    images: [
+      {
+        src: "/images/projects/heat-transfer-2d/grid-convergence.webp",
+        alt: "Grid-independence study showing corner-temperature convergence",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/heat-transfer-2d/x-centerline.webp",
+        alt: "Temperature response along the horizontal centerline as convection increases",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/heat-transfer-2d/y-centerline.webp",
+        alt: "Temperature response along the vertical centerline as convection increases",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/heat-transfer-2d/convection-low.webp",
+        alt: "Temperature contour for low right-side convection",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/heat-transfer-2d/convection-high.webp",
+        alt: "Temperature contour for high right-side convection",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/heat-transfer-2d/anisotropic.webp",
+        alt: "Temperature contour for the strongly anisotropic conductivity case",
+        fit: "contain"
+      }
+    ],
+    highlights: [
+      "Co-developed a generalized MATLAB solver for steady-state 2D conduction with uniform volumetric heat generation, quarter-model symmetry, and convection on the exposed top and right boundaries.",
+      "Formulated finite-volume energy balances for interior, edge, and corner control volumes and assembled the resulting equations into a reusable m x n matrix system.",
+      "Verified grid independence by refining the structured mesh in 50% increments; selected a 6 x 24 grid after the monitored temperature changed by only 0.0134%.",
+      "Swept the right-side convection coefficient from 10 to 100 W/m²-K and modeled a reduction in characteristic temperatures from approximately 200 °C to 75 °C.",
+      "Compared baseline conductivities kx = 7 and ky = 14 W/m-K with a strongly anisotropic case, kx = 1 and ky = 250 W/m-K, demonstrating directional heat spreading along the higher-conductivity axis."
+    ]
+  },
+  {
+    id: "nanomed-capsule",
+    title: "Nanomedicine Implant Holder - O-Ring Capsule",
+    year: "2026",
+    category: "Medical Device / CAD",
+    tagline:
+      "Compact, drainable implant holder for 50 mL dissolution testing, designed around vessel clearance, media access, secure retention, serviceability, and repeated cycling.",
+    tags: ["SolidWorks", "Medical Device", "DFM", "Additive Manufacturing", "Dissolution Testing"],
+    images: [
+      {
+        src: "/images/projects/nanomed-capsule/capsule-isometric.webp",
+        alt: "Isometric SolidWorks rendering of the capsule enclosure",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/nanomed-capsule/capsule-section.webp",
+        alt: "Sectioned SolidWorks rendering showing internal implant capture",
+        fit: "contain"
+      },
+      {
+        src: "/images/projects/nanomed-capsule/oring-assembly.webp",
+        alt: "SolidWorks rendering of the O-ring capsule assembly",
+        fit: "contain"
+      }
+    ],
+    highlights: [
+      "Designed a compact implant holder for the Erweka BioDis RRT10 50 mL vessel configuration as a more drainable alternative to the standard basket-style approach.",
+      "Held the assembly to a maximum outer diameter of 19.30 mm inside a 20.2 mm vessel ID, preserving clearance for reciprocating motion while preventing geometric escape of the implant.",
+      "Used an open polycarbonate capsule and compliant O-ring geometry to center the implant, reduce rattle, expose the chip faces to the dissolution medium, and accelerate drainage during transfers.",
+      "Created a durable M3 x 0.5 metal-thread load path with captured stainless hardware instead of relying on repeatedly cycled printed-plastic threads.",
+      "Produced detailed SolidWorks assemblies and manufacturing drawings, then defined fit checks, short-cycle testing, and inspection to manage O-ring compression, printed tolerance variation, and hub durability."
+    ]
+  },
   {
     id: "quantum",
     title: "Computational Quantum Mechanics — 3D Schrödinger Simulation",

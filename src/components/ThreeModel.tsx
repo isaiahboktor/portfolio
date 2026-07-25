@@ -1,7 +1,7 @@
 import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment, Html, useGLTF, Bounds } from "@react-three/drei";
+import { Bounds, Html, OrbitControls, useGLTF } from "@react-three/drei";
 
 function Loader() {
   return (
@@ -47,22 +47,19 @@ function CenteredModel({ url }: { url: string }) {
 
 export default function ThreeModel({ url }: { url: string }) {
   return (
-    // IMPORTANT: give it a REAL height; h-full won’t work unless parents have height
     <div className="w-full h-[55vh] min-h-[420px]">
       <Canvas
         className="w-full h-full"
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ fov: 42, near: 0.01, far: 5000 }}
       >
-        <color attach="background" args={["#000000"]} />
+        <color attach="background" args={["#070908"]} />
 
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[6, 6, 6]} intensity={1.2} />
-        <directionalLight position={[-6, 2, -4]} intensity={0.35} />
+        <hemisphereLight args={["#dffcff", "#16120d", 1.5]} />
+        <directionalLight position={[6, 6, 6]} intensity={2.2} />
+        <directionalLight position={[-6, 2, -4]} intensity={0.7} color="#67e8f9" />
 
         <Suspense fallback={<Loader />}>
-          <Environment preset="city" />
-
           <Bounds fit clip observe margin={1.25}>
             <CenteredModel url={url} />
           </Bounds>
@@ -79,7 +76,3 @@ export default function ThreeModel({ url }: { url: string }) {
     </div>
   );
 }
-
-// Optional: helps Drei cache GLTFs efficiently
-useGLTF.preload("/models/f35.glb");
-useGLTF.preload("/models/me2110.glb");

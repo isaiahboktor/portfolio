@@ -1,0 +1,9 @@
+{
+  "name": "Isaiah Boktor — Engineering Portfolio",
+  "short_name": "Isaiah Boktor",
+  "description": "Mechanical engineering portfolio spanning modeling, CAD, build, test, and research.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070908",
+  "theme_color": "#070908"
+}
