@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "https://portfolio-isaiahboktors-projects.vercel.app/images/$1"
+    },
+    {
+      "src": "/pdfs/(.*)",
+      "dest": "https://portfolio-isaiahboktors-projects.vercel.app/pdfs/$1"
+    },
+    {
+      "src": "/models/(.*)",
+      "dest": "https://portfolio-isaiahboktors-projects.vercel.app/models/$1"
+    },
+    {
+      "src": "/quantum/(.*)",
+      "dest": "https://portfolio-isaiahboktors-projects.vercel.app/quantum/$1"
+    },
+    {
+      "src": "/portraits/(.*)",
+      "dest": "https://portfolio-isaiahboktors-projects.vercel.app/portraits/$1"
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
+  ]
+}

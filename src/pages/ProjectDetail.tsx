@@ -26,6 +26,7 @@ export default function ProjectDetail() {
   const hasInteractive = hasQuantum || hasModel;
   const hasImages = Boolean(p.images && p.images.length > 0);
   const hasVideo = Boolean(p.video);
+  const hasSupportingMedia = hasImages || hasVideo;
 
   const GalleryCard = hasImages ? <ImageGallery images={p.images!} /> : null;
 
@@ -143,6 +144,12 @@ export default function ProjectDetail() {
           </span>
         ))}
       </div>
+
+      {p.disclosure ? (
+        <div className="mt-5 max-w-3xl rounded-2xl border border-amber-300/20 bg-amber-300/5 px-4 py-3 text-sm text-amber-100/80">
+          {p.disclosure}
+        </div>
+      ) : null}
     </div>
 
     <div className="lg:justify-self-end lg:sticky lg:top-6">
@@ -159,11 +166,15 @@ export default function ProjectDetail() {
       {/* HERO interactive if exists (prevents empty left space) */}
       {InteractiveHero}
 
-      {/* Always render a 2-column section for the remaining content */}
-      <div className={`${hasInteractive ? "mt-5" : "mt-8"} grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch`}>
-        {LeftColumn}
-        {RightColumn}
-      </div>
+      {/* Use the full width when a project has no public media to avoid an empty column. */}
+      {hasSupportingMedia ? (
+        <div className={`${hasInteractive ? "mt-5" : "mt-8"} grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch`}>
+          {LeftColumn}
+          {RightColumn}
+        </div>
+      ) : (
+        <div className={hasInteractive ? "mt-5" : "mt-8"}>{HighlightsCard}</div>
+      )}
 
       {/* FULL-WIDTH PDF */}
       {p.pdf ? (

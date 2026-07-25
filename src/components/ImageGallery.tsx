@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-type Img = { src: string; alt: string };
+type Img = { src: string; alt: string; fit?: "cover" | "contain" };
 
 export default function ImageGallery({ images }: { images: Img[] }) {
   const [active, setActive] = useState(0);
@@ -17,7 +17,9 @@ export default function ImageGallery({ images }: { images: Img[] }) {
         <img
           src={main.src}
           alt={main.alt}
-          className="w-full h-[420px] md:h-[520px] object-cover"
+          className={`w-full h-[420px] md:h-[520px] ${
+            main.fit === "contain" ? "object-contain p-3" : "object-cover"
+          }`}
           loading="lazy"
         />
       </div>
@@ -40,7 +42,9 @@ export default function ImageGallery({ images }: { images: Img[] }) {
               <img
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-20 object-cover"
+                className={`w-full h-20 ${
+                  img.fit === "contain" ? "object-contain p-1" : "object-cover"
+                }`}
                 loading="lazy"
               />
             </button>

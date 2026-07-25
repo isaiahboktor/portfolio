@@ -20,12 +20,11 @@ const fadeUp = {
 
 export default function Home() {
 
-  // You can tune these numbers to match your story (or keep them aspirational but reasonable)
   const stats = [
-  { k: "6+", v: "Engineering projects shipped", d: "Across simulation, CAD/DFM, robotics, experiments, and research" },
+  { k: "9", v: "Engineering case studies", d: "Across simulation, CAD/DFM, robotics, experiments, manufacturing, and research" },
+  { k: "17", v: "Production tools analyzed", d: "Geometry, thermal behavior, measurements, and reliability evidence integrated" },
   { k: "3", v: "Interactive formats", d: "Web demos, 3D model viewers, and embedded media" },
   { k: "2", v: "Physical prototypes built", d: "Designed, fabricated, and tested with documented failure modes" },
-  { k: "100+ hrs", v: "Design + build time", d: "Modeling, iteration, validation, and packaging into portfolio-ready deliverables" },
     ];
 
 
@@ -62,7 +61,7 @@ export default function Home() {
         className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-200"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_18px_rgba(94,234,212,0.6)]" />
-        Mechanical Engineering • Simulation • CAD • Robotics • Research
+        Mechanical Engineering • Heat Transfer • CAD • Robotics • Research
       </motion.div>
 
       <motion.h1
@@ -133,7 +132,7 @@ export default function Home() {
         <div className="flex items-center justify-between gap-3">
           <span className="text-zinc-300">Numerics + simulation</span>
           <span className="text-xs px-2 py-1 rounded-full border border-white/10 bg-white/5">
-            MATLAB • WebGL
+            MATLAB • Python • WebGL
           </span>
         </div>
         <div className="flex items-center justify-between gap-3">
